@@ -14,7 +14,7 @@ before(async () => {
 after(() => server.close());
 
 test('greet uses the given name, or a default', () => {
-  assert.equal(greet('CI'), 'Goodbye, CI!'); // Deliberately wrong: shows CI blocking a merge.
+  assert.equal(greet('CI'), 'Hello, CI!');
   assert.equal(greet(), 'Hello, world!');
 });
 
