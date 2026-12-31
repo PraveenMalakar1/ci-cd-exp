@@ -11,7 +11,9 @@ export function createApp() {
       res.writeHead(status, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify(body));
     };
-    if (url.pathname === '/health') return send(200, { status: 'ok' });
+    if (url.pathname === '/health') {
+      return send(200, { status: 'ok', commit: process.env.COMMIT_SHA ?? 'unknown' });
+    }
     if (url.pathname === '/') {
       return send(200, { message: greet(url.searchParams.get('name') ?? undefined) });
     }

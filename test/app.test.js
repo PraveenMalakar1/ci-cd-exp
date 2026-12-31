@@ -18,10 +18,11 @@ test('greet uses the given name, or a default', () => {
   assert.equal(greet(), 'Hello, world!');
 });
 
-test('GET /health reports ok', async () => {
+test('GET /health reports ok and the running commit', async () => {
+  process.env.COMMIT_SHA = 'abc123';
   const res = await fetch(`${base}/health`);
   assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { status: 'ok' });
+  assert.deepEqual(await res.json(), { status: 'ok', commit: 'abc123' });
 });
 
 test('GET /?name= greets by name', async () => {
