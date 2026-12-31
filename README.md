@@ -1,6 +1,9 @@
 # CI/CD experiment
 
-A small Next.js app used to try out a CI/CD pipeline. Needs Node 24.
+In Context, a small Next.js site explaining AI models, RAG, MCP and agents. It is
+also used to try out a CI/CD pipeline. Needs Node 24.
+
+The content is in `lib/topics.ts` and `lib/glossary.ts`.
 
     npm ci
     npm run dev      # http://localhost:3000, reloads as you edit
