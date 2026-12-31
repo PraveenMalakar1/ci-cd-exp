@@ -1,4 +1,4 @@
-# Keeps the pinned action SHAs and base image digest up to date.
+# Keeps the pinned action SHAs, base image digest and npm packages up to date.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -16,4 +16,21 @@ updates:
     # so tests and the image always run the same version.
     ignore:
       - dependency-name: node
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      # Matches the Node major above.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # Next's lint plugins don't support newer majors of these yet.
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
+      - dependency-name: typescript
         update-types: ['version-update:semver-major']

@@ -1,11 +1,13 @@
 # CI/CD experiment
 
-A small Node HTTP app used to try out a CI/CD pipeline. No dependencies.
+A small Next.js app used to try out a CI/CD pipeline. Needs Node 24.
 
+    npm ci
+    npm run dev      # http://localhost:3000, reloads as you edit
     npm run lint
     npm test
-    npm run build
-    npm start      # http://localhost:3000
+    npm run build    # makes dist/, the self-contained app
+    npm start        # runs dist/
 
 ## Pipeline
 
@@ -16,7 +18,7 @@ then deploys it to Render:
     ghcr.io/praveenmalakar1/ci-cd-exp:sha-<full commit>   # use this to deploy or roll back
     ghcr.io/praveenmalakar1/ci-cd-exp:latest
 
-To build the image locally:
+To build the image locally (on Linux or WSL, as `dist/` is platform-specific):
 
     npm run build
     docker build -t app .
